@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>住まいと暮らしチェック（志木モデル）</title>
+  <style>
+    :root{
+      --bg:#eef4ff;
+      --bg2:#f8fbff;
+      --card:#ffffff;
+      --text:#1f2937;
+      --sub:#64748b;
+      --line:#d8e3f1;
+
+      --blue:#2563eb;
+      --blue-dark:#1d4ed8;
+      --blue-soft:#e8f0ff;
+
+      --green-bg:#eaf8ef;
+      --green-text:#18794e;
+
+      --lime-bg:#f1faee;
+      --lime-text:#2f7d4c;
+
+      --yellow-bg:#fff6de;
+      --yellow-text:#9a6300;
+
+      --orange-bg:#ffe8d1;
+      --orange-text:#b65a00;
+
+      --red-bg:#fde3e3;
+      --red-text:#c62828;
+
+      --shadow:0 14px 36px rgba(37,99,235,.10);
+      --radius:26px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    html,body{
+      margin:0;
+      padding:0;
+      min-height:100%;
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+      color:var(--text);
+      line-height:1.8;
+      -webkit-text-size-adjust:100%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(59,130,246,.10), transparent 26%),
+        linear-gradient(180deg, #edf4ff 0%, #f7fbff 240px, #f7fbff 100%);
+    }
+
+    body{
+      padding-bottom:32px;
+    }
+
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:16px 14px 42px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.98);
+      border:1px solid #dbe7f6;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px 20px;
+      margin-bottom:16px;
+    }
+
+    .hidden{ display:none !important; }
+
+    .start-clean{
+      padding:0;
+      overflow:hidden;
+      border:1px solid #d7e5f7;
+    }
+
+    .start-top{
+      padding:22px 20px 14px;
+      background:linear-gradient(180deg,#ffffff 0%, #f7fbff 100%);
+      border-bottom:1px solid #e6eef9;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:var(--blue-soft);
+      color:var(--blue-dark);
+      font-size:14px;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:31px;
+      line-height:1.32;
+      letter-spacing:.01em;
+      color:#183153;
+    }
+
+    h2{
+      margin:0 0 12px;
+      font-size:24px;
+      line-height:1.4;
+      color:#183153;
+    }
+
+    p{
+      margin:0 0 10px;
+      font-size:16px;
+    }
+
+    .muted{
+      color:var(--sub);
+      font-size:14px;
+    }
+
+    .lead{
+      font-size:18px;
+      line-height:1.8;
+      color:#334155;
+      margin-top:8px;
+    }
+
+    .goal-bar{
+      margin-top:18px;
+      padding:14px 16px;
+      border-radius:18px;
+      background:linear-gradient(180deg,#eff5ff 0%, #e6f0ff 100%);
+      border:1px solid #d2e2ff;
+      color:#1d4ed8;
+      font-size:18px;
+      font-weight:900;
+      line-height:1.7;
+    }
+
+    .start-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      padding:16px 20px 8px;
+      background:#fbfdff;
+    }
+
+    .start-box{
+      background:#ffffff;
+      border:1px solid #dfe8f5;
+      border-radius:20px;
+      padding:18px;
+      min-height:170px;
+    }
+
+    .start-box-title{
+      font-size:22px;
+      font-weight:900;
+      color:#183153;
+      margin-bottom:10px;
+      line-height:1.5;
+    }
+
+    .start-box p{
+      font-size:16px;
+      line-height:1.85;
+      color:#4b5c74;
+      margin:0;
+    }
+
+    .point-list{
+      margin:0;
+      padding-left:22px;
+      color:#42556e;
+      font-size:16px;
+      line-height:1.9;
+      font-weight:700;
+    }
+
+    .mode-area{
+      padding:8px 20px 20px;
+      background:#fbfdff;
+    }
+
+    .mode-title{
+      font-size:20px;
+      font-weight:900;
+      color:#183153;
+      margin:0 0 10px;
+    }
+
+    .mode-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .mode-btn,
+    .answer-btn,
+    .nav-btn,
+    .copy-btn,
+    .link-btn,
+    .quick-action{
+      appearance:none;
+      border:none;
+      border-radius:18px;
+      min-height:60px;
+      padding:14px 18px;
+      font-size:18px;
+      font-weight:800;
+      cursor:pointer;
+      width:100%;
+      text-align:center;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .mode-btn{
+      background:#eef2f7;
+      color:#334155;
+      border:2px solid transparent;
+    }
+
+    .mode-btn.active{
+      background:var(--blue-soft);
+      color:var(--blue-dark);
+      border-color:#bfd4ff;
+    }
+
+    .start-btn{
+      background:linear-gradient(180deg,#3b82f6 0%,#2563eb 100%);
+      color:#fff;
+      box-shadow:0 10px 24px rgba(37,99,235,.22);
+      margin-top:14px;
+    }
+
+    .progress-wrap{
+      margin-bottom:16px;
+    }
+
+    .progress-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+      font-size:15px;
+      font-weight:800;
+    }
+
+    .progress-bar{
+      height:13px;
+      width:100%;
+      background:#dce7f8;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress-fill{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#2563eb 0%,#60a5fa 100%);
+      transition:width .25s ease;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:12px;
+    }
+
+    .chip{
+      display:inline-block;
+      padding:7px 11px;
+      border-radius:999px;
+      background:#eef4fb;
+      color:#35507a;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .question-shell{
+      background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+      border:1px solid #dbe7f6;
+      border-radius:22px;
+      padding:18px 16px;
+    }
+
+    .question-label{
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.04em;
+      color:#5b6f8f;
+      margin-bottom:8px;
+    }
+
+    .question-text{
+      font-size:24px;
+      line-height:1.58;
+      font-weight:800;
+      margin:0 0 12px;
+      letter-spacing:.01em;
+    }
+
+    .answer-note{
+      font-size:14px;
+      color:var(--sub);
+      margin-bottom:16px;
+    }
+
+    .answer-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .answer-btn{
+      min-height:84px;
+      border:2px solid var(--line);
+      background:linear-gradient(180deg,#ffffff 0%,#f9fbff 100%);
+      color:var(--text);
+      font-size:24px;
+      letter-spacing:.02em;
+      box-shadow:0 8px 18px rgba(148,163,184,.08);
+    }
+
+    .answer-btn small{
+      display:block;
+      font-size:13px;
+      font-weight:500;
+      color:var(--sub);
+      margin-top:4px;
+      line-height:1.45;
+    }
+
+    .answer-btn.active{
+      border-color:var(--blue);
+      background:linear-gradient(180deg,#eef5ff 0%,#e3efff 100%);
+      color:var(--blue-dark);
+    }
+
+    .nav-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .nav-btn{
+      flex:1;
+      min-height:56px;
+      font-size:16px;
+    }
+
+    .nav-btn.primary,
+    .copy-btn,
+    .link-btn.primary{
+      background:linear-gradient(180deg,#3b82f6 0%,#2563eb 100%);
+      color:#fff;
+      box-shadow:0 10px 22px rgba(37,99,235,.18);
+    }
+
+    .nav-btn.secondary,
+    .link-btn.secondary,
+    .quick-action.secondary{
+      background:linear-gradient(180deg,#f8fbff 0%,#edf3fb 100%);
+      color:#334155;
+      border:1px solid #d9e2ee;
+    }
+
+    .nav-btn:disabled{
+      opacity:.45;
+      cursor:default;
+      box-shadow:none;
+    }
+
+    .judge-badge{
+      display:inline-block;
+      padding:12px 16px;
+      border-radius:16px;
+      font-size:20px;
+      font-weight:800;
+      margin:8px 0 10px;
+      line-height:1.5;
+    }
+
+    .judge-1{ background:var(--green-bg); color:var(--green-text); }
+    .judge-2{ background:var(--lime-bg); color:var(--lime-text); }
+    .judge-3{ background:var(--yellow-bg); color:var(--yellow-text); }
+    .judge-4{ background:var(--orange-bg); color:var(--orange-text); }
+    .judge-5{ background:var(--red-bg); color:var(--red-text); }
+
+    .result-top-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .quick-action.primary{
+      background:linear-gradient(180deg,#3b82f6 0%,#2563eb 100%);
+      color:#fff;
+      box-shadow:0 10px
